@@ -10,10 +10,10 @@ http:
     type: json
     data: |-
       {
-        "title": "Blog API",
+        "title": "Blog API ạhdsjdsda",
         "content": "Nội dung chi tiết",
         "published": true,
-        "categoryId": "cmwxbvase000cwsvlj5q6mbsx",
+        "categoryId": "cmwyeyxkd000bqwvlok36sy8c",
         "tags": ["NodeJS", "typescript", "nodejs"]
       }
   auth: inherit

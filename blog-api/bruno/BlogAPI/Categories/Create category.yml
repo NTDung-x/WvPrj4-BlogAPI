@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-        "name": "Node.js"
+        "name": "js"
       }
   auth: inherit
 

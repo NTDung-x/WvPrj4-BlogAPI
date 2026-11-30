@@ -4,5 +4,5 @@ variables:
     value: http://localhost:3000
     description: ""
   - name: accessToken
-    value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJjbXd4YW53aG8wMDAxd3N2bGh4Y280aDhoIiwiaWF0IjoxNzk1Njg1OTc2LCJleHAiOjE3OTU3NzIzNzZ9.uABKoFuZO25AwfJLBMgbQ7vlqFPEM5NnDNdXeID3q9I
+    value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJjbXd4YW4zcXYwMDAwd3N2bHV3bjA5aXpiIiwiaWF0IjoxNzk1Njg2ODkyLCJleHAiOjE3OTU3NzMyOTJ9.d6aZ19juMJifrxsUiHQTw2n-bJV1pNzfJqdbegWhbas
     description: ""

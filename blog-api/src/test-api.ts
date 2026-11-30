@@ -41,6 +41,7 @@ async function runTests() {
   const tokenA = loginA.data.data.accessToken;
 
   const loginB = await callApi('POST', '/auth/login', { email: emailB, password: 'password123' });
+  check('Đăng nhập User B', loginB.status, 200);
   const tokenB = loginB.data.data.accessToken;
 
   console.log('\n2: Categories & Tags');
