@@ -80,5 +80,5 @@ export type ApiResponse<T> = {
     message?: string;
     count?: number;
     pagination?: PaginationMeta;
-    data?: T;
+    data: T;
 };
