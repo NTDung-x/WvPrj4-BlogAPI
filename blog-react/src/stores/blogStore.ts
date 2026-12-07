@@ -28,7 +28,7 @@ type BlogState = {
     isLoading: boolean;
     error: string | null;
 
-    // Tùy chỉnh giao diện & Điều hướng màn hình (không cần Router)
+    // Tùy chỉnh giao diện & Điều hướng màn hình
     activeView: ActiveView;
     theme: ThemeMode;
 
@@ -51,7 +51,7 @@ type BlogState = {
     setActiveView: (view: ActiveView) => void;
     toggleTheme: () => void;
 
-    // Actions thao tác mảng bất biến (Immutability) cho Post & Comment
+    // Actions mảng bất biến cho Post & Comment
     addPost: (newPost: Post) => void;
     updatePostInStore: (updatedPost: Post) => void;
     removePost: (postId: string) => void;
