@@ -16,7 +16,7 @@ export const postSchema = z.object({
     content: z.string().trim().min(1, 'Nội dung không được để trống'),
     published: z.boolean(),
     categoryId: z.string().optional(),
-    tagsInput: z.string().optional(), // Chuỗi thẻ nhập vào, VD: "tag1, tag2, tag3"
+    tags: z.array(z.string()),
 });
 
 export const commentSchema = z.object({

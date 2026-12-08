@@ -163,3 +163,40 @@ export function usePostActions() {
 
     return { isSubmitting, createPost, updatePost, deletePost };
 }
+
+// Lấy riêng post đã đăng của người dùng
+type UserWithPosts = {
+  id: string;
+  name: string;
+  email: string;
+  posts?: Post[];
+};
+
+export function useMyPosts(userId: string | undefined) {
+  const setMyPosts = useBlogStore((state) => state.setMyPosts);
+
+  useEffect(() => {
+    if (!userId) {
+      setMyPosts([]);
+      return;
+    }
+
+    const controller = new AbortController();
+
+    async function loadMyPosts() {
+      try {
+        const res = await apiFetch<ApiResponse<UserWithPosts>>(
+          `/api/users/${userId}`,
+          { signal: controller.signal }
+        );
+        setMyPosts(res.data.posts ?? []);
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') return;
+        console.error('Lỗi tải bài viết của người dùng:', err);
+      }
+    }
+
+    loadMyPosts();
+    return () => controller.abort();
+  }, [userId, setMyPosts]);
+}
