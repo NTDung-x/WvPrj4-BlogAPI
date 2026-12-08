@@ -34,7 +34,6 @@ export function useComments() {
             }
 
             addCommentToSelectedPost(res.data);
-            toast.success('Đã gửi bình luận');
             return true;
         } catch (err) {
             toast.error(err instanceof Error ? err.message : 'Không thể gửi bình luận');
@@ -53,7 +52,6 @@ export function useComments() {
             });
 
             updateCommentInSelectedPost(res.data);
-            toast.success('Đã cập nhật bình luận');
             return true;
         } catch (err) {
             toast.error(err instanceof Error ? err.message : 'Không thể sửa bình luận');

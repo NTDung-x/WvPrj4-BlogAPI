@@ -1,8 +1,32 @@
 import { useAuthStore } from '@/stores/authStore';
 
+async function tryRefreshToken(): Promise<string | null> {
+  const { currentUser, refreshToken, setAuth, logout } = useAuthStore.getState();
+  if (!refreshToken || !currentUser) return null;
+
+  try {
+    const res = await fetch('/api/auth/refresh', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refreshToken }),
+    });
+    if (!res.ok) {
+      logout();
+      return null;
+    }
+    const json = await res.json();
+    setAuth(currentUser, json.data.accessToken, json.data.refreshToken);
+    return json.data.accessToken;
+  } catch {
+    logout();
+    return null;
+  }
+}
+
 export async function apiFetch<T>(
     endpoint: string,
-    options: RequestInit = {}
+    options: RequestInit = {},
+    isRefreshing = false
 ): Promise<T> {
     const token = useAuthStore.getState().accessToken;
 
@@ -18,6 +42,14 @@ export async function apiFetch<T>(
         ...options,
         headers,
     });
+
+    // accessToken hết hạn, phát lỗi 401, thử xin cấp lại token
+    if (response.status === 401 && token && !isRefreshing) {
+        const newToken = await tryRefreshToken();
+        if (newToken) {
+            return apiFetch<T>(endpoint, options, true);
+        }
+    }
 
     // Xử lý API Delete
     if (response.status === 204) {
