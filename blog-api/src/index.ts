@@ -1,4 +1,5 @@
 import express, { Request, Response, NextFunction } from 'express';
+import cors from 'cors';
 import 'dotenv/config';
 import prisma from './prisma.js';
 import authRouter from './routes/auth.routes.js';
@@ -12,6 +13,11 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware hệ thống & ghi log
+app.use(
+  cors({
+    origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : '*',
+  })
+);
 app.use(express.json());
 app.use((req: Request, res: Response, next: NextFunction) => {
   console.log(`[LOG] ${req.method} ${req.url}`);
