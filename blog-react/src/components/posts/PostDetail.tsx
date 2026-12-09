@@ -62,7 +62,7 @@ export function PostDetail({
             <ArrowLeft className="size-3.5" />
             <span>Trang chủ</span>
           </button>
-          <span>&gt;&gt;</span>
+          <span>{'>>'}</span>
           {post.categoryId ? (
             <button
               type="button"

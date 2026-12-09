@@ -23,7 +23,8 @@ export function CommentSection({
   const [editDraft, setEditDraft] = useState('');
 
   const currentUser = useAuthStore((state) => state.currentUser);
-  const comments = useBlogStore((state) => state.selectedPost?.comments ?? []);
+  const selectedComments = useBlogStore((state) => state.selectedPost?.comments);
+  const comments = selectedComments ?? [];
 
   const { isSubmitting, addComment, updateComment, deleteComment } = useComments();
 

@@ -117,7 +117,7 @@ export function AuthScreen() {
                       <FormControl>
                         <Input
                           type="email"
-                          placeholder="ban@example.com"
+                          placeholder="name@example.com"
                           autoComplete="email"
                           {...field}
                         />
@@ -136,7 +136,6 @@ export function AuthScreen() {
                       <FormControl>
                         <Input
                           type="password"
-                          placeholder="••••••"
                           autoComplete="current-password"
                           {...field}
                         />
@@ -172,7 +171,7 @@ export function AuthScreen() {
                       <FormLabel>Tên hiển thị</FormLabel>
                       <FormControl>
                         <Input
-                          placeholder="Nguyễn Văn An"
+                          placeholder="Tên của bạn"
                           autoComplete="name"
                           {...field}
                         />

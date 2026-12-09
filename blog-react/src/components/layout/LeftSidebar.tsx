@@ -7,7 +7,7 @@ type LeftSidebarProps = {
   onNavigate?: () => void;
 };
 
-export function Sidebar({ onNavigate }: LeftSidebarProps) {
+export function LeftSidebar({ onNavigate }: LeftSidebarProps) {
   const [catOpen, setCatOpen] = useState(true);
   const [tagOpen, setTagOpen] = useState(true);
 
