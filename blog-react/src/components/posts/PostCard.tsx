@@ -2,7 +2,7 @@ import { Heart, MessageCircle } from 'lucide-react';
 import { formatDate } from '@/lib/format';
 import { useBlogStore } from '@/stores/blogStore';
 import type { Post } from '@/types/blog';
-import { UserAvatar } from '@/components/common/UserAvatar';
+import { UserAvatar } from '@/components/user/Avatar';
 import { PostActionsMenu } from './PostActionsMenu';
 
 type PostCardProps = {

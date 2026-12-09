@@ -4,7 +4,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { useBlogStore } from '@/stores/blogStore';
 import { useAuth } from '@/hooks/useAuth';
 import type { Post } from '@/types/blog';
-import { UserAvatar } from '@/components/common/UserAvatar';
+import { UserAvatar } from '@/components/user/Avatar';
 
 function UserProfileHeader({
   name,

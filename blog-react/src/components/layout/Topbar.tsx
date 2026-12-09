@@ -3,7 +3,7 @@ import { Menu, Search, X } from 'lucide-react';
 import { useDebounce } from '@/hooks/useDebounce';
 import { useBlogStore } from '@/stores/blogStore';
 import { useAuthStore } from '@/stores/authStore';
-import { UserAvatar } from '@/components/common/UserAvatar';
+import { UserAvatar } from '@/components/user/Avatar';
 
 export function Topbar() {
   const search = useBlogStore((state) => state.search);
