@@ -35,7 +35,7 @@ export async function apiFetch<T>(
         headers.set('Content-Type', 'application/json');
     }
     if (token) {
-        headers.set('Authorization', 'Bearer ${token}');
+        headers.set('Authorization', `Bearer ${token}`);
     }
 
     const response = await fetch(endpoint, {
@@ -63,7 +63,7 @@ export async function apiFetch<T>(
         if (response.status === 401 && token) {
             useAuthStore.getState().logout();
         }
-        throw new Error(data?.message || 'Server error ${response.status}');
+        throw new Error(data?.message || `Server error ${response.status}`);
     }
     return data as T;
 }

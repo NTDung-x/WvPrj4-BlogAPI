@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Link2, List, Loader2, X } from 'lucide-react';
+import { Loader2, X } from 'lucide-react';
 import { postSchema, type PostFormValues } from '@/lib/schema';
 import { useBlogStore } from '@/stores/blogStore';
 import { usePostActions } from '@/hooks/usePosts';
@@ -92,34 +92,34 @@ export function PostModal({ open, editPost, onClose }: PostModalProps) {
     );
   };
 
-  // Chèn cú pháp Markdown vào vị trí con trỏ trong Textarea
-  const applyFormat = (prefix: string, suffix = '') => {
-    const el = textareaRef.current;
-    const currentContent = form.getValues('content');
-    const start = el?.selectionStart ?? currentContent.length;
-    const end = el?.selectionEnd ?? start;
+//   Chèn cú pháp Markdown vào vị trí con trỏ trong Textarea
+//   const applyFormat = (prefix: string, suffix = '') => {
+//     const el = textareaRef.current;
+//     const currentContent = form.getValues('content');
+//     const start = el?.selectionStart ?? currentContent.length;
+//     const end = el?.selectionEnd ?? start;
 
-    const nextContent =
-      currentContent.slice(0, start) +
-      prefix +
-      currentContent.slice(start, end) +
-      suffix +
-      currentContent.slice(end);
+//     const nextContent =
+//       currentContent.slice(0, start) +
+//       prefix +
+//       currentContent.slice(start, end) +
+//       suffix +
+//       currentContent.slice(end);
 
-    form.setValue('content', nextContent, { shouldValidate: true });
-    requestAnimationFrame(() => {
-      el?.focus();
-    });
-  };
+//     form.setValue('content', nextContent, { shouldValidate: true });
+//     requestAnimationFrame(() => {
+//       el?.focus();
+//     });
+//   };
 
-  const toolbarItems: [string, ReactNode, string, string][] = [
-    ['Đậm', <b key="b">B</b>, '**', '**'],
-    ['Nghiêng', <i key="i" className="font-serif">I</i>, '*', '*'],
-    ['Tiêu đề', <span key="h" className="font-semibold text-xs">H</span>, '## ', ''],
-    ['Khối mã', <span key="c" className="font-mono text-xs">{'</>'}</span>, '```\n', '\n```'],
-    ['Liên kết', <Link2 key="l" className="size-4" />, '[', '](https://)'],
-    ['Danh sách', <List key="li" className="size-4" />, '- ', ''],
-  ];
+//   const toolbarItems: [string, ReactNode, string, string][] = [
+//     ['Đậm', <b key="b">B</b>, '**', '**'],
+//     ['Nghiêng', <i key="i" className="font-serif">I</i>, '*', '*'],
+//     ['Tiêu đề', <span key="h" className="font-semibold text-xs">H</span>, '## ', ''],
+//     ['Khối mã', <span key="c" className="font-mono text-xs">{'</>'}</span>, '```\n', '\n```'],
+//     ['Liên kết', <Link2 key="l" className="size-4" />, '[', '](https://)'],
+//     ['Danh sách', <List key="li" className="size-4" />, '- ', ''],
+//   ];
 
   const onSubmit = async (values: PostFormValues) => {
     const payload = {
@@ -250,7 +250,7 @@ export function PostModal({ open, editPost, onClose }: PostModalProps) {
                   <FormItem>
                     <FormLabel>Nội dung</FormLabel>
                     <div className="rounded-md border border-input overflow-hidden focus-within:ring-2 focus-within:ring-ring/20">
-                      <div className="flex items-center gap-0.5 p-1.5 border-b border-line bg-surface">
+                      {/* <div className="flex items-center gap-0.5 p-1.5 border-b border-line bg-surface">
                         {toolbarItems.map(([label, icon, prefix, suffix]) => (
                           <button
                             key={label}
@@ -263,7 +263,7 @@ export function PostModal({ open, editPost, onClose }: PostModalProps) {
                             {icon}
                           </button>
                         ))}
-                      </div>
+                      </div> */}
 
                       <FormControl>
                         <Textarea
@@ -283,16 +283,21 @@ export function PostModal({ open, editPost, onClose }: PostModalProps) {
               />
             </div>
 
-            <DialogFooter className="px-6 py-4 border-t border-line">
+            <DialogFooter className="flex justify-end gap-3 px-6 py-5 border-t border-line">
               <Button
                 type="button"
                 variant="outline"
                 onClick={onClose}
                 disabled={isSubmitting}
+                className="h-11 px-6 text-base"
               >
                 Hủy
               </Button>
-              <Button type="submit" disabled={isSubmitting}>
+              <Button
+                type="submit"
+                disabled={isSubmitting}
+                className="h-11 px-6 text-base"
+              >
                 {isSubmitting && (
                   <Loader2 className="mr-2 size-4 animate-spin" />
                 )}
