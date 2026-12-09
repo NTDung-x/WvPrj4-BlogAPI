@@ -3,11 +3,11 @@ import { ChevronUp, Plus } from 'lucide-react';
 import { useBlogStore } from '@/stores/blogStore';
 import { useMetaActions } from '@/hooks/useMeta';
 
-type SidebarProps = {
+type LeftSidebarProps = {
   onNavigate?: () => void;
 };
 
-export function Sidebar({ onNavigate }: SidebarProps) {
+export function Sidebar({ onNavigate }: LeftSidebarProps) {
   const [catOpen, setCatOpen] = useState(true);
   const [tagOpen, setTagOpen] = useState(true);
 
