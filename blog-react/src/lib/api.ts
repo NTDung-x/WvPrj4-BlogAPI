@@ -1,11 +1,13 @@
 import { useAuthStore } from '@/stores/authStore';
 
+const API_BASE_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
+
 async function tryRefreshToken(): Promise<string | null> {
   const { currentUser, refreshToken, setAuth, logout } = useAuthStore.getState();
   if (!refreshToken || !currentUser) return null;
 
   try {
-    const res = await fetch('/api/auth/refresh', {
+    const res = await fetch('${API_BASE_URL}/api/auth/refresh', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ refreshToken }),
@@ -38,7 +40,7 @@ export async function apiFetch<T>(
         headers.set('Authorization', `Bearer ${token}`);
     }
 
-    const response = await fetch(endpoint, {
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
         ...options,
         headers,
     });
