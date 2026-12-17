@@ -59,7 +59,6 @@ export function PostDetail({
             onClick={handleBackHome}
             className="inline-flex items-center gap-1 hover:text-fg transition shrink-0"
           >
-            <ArrowLeft className="size-3.5" />
             <span>Trang chủ</span>
           </button>
           <span>{'>>'}</span>
