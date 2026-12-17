@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Menu, Search, X } from 'lucide-react';
-import { useDebounce } from '@/hooks/useDebounce';
 import { useBlogStore } from '@/stores/blogStore';
 import { useAuthStore } from '@/stores/authStore';
 import { UserAvatar } from '@/components/user/Avatar';
@@ -12,23 +11,21 @@ export function Topbar() {
   const setActiveView = useBlogStore((state) => state.setActiveView);
 
   const [inputText, setInputText] = useState(search);
-  const debouncedText = useDebounce(inputText, 400);
 
   // Đồng bộ khi bấm resetFilters từ logo
   useEffect(() => {
     setInputText(search);
   }, [search]);
 
-  useEffect(() => {
-    if (debouncedText !== search) {
-      setSearch(debouncedText);
-      // Nếu đang ở chi tiết bài viết mà gõ tìm kiếm, tự động chuyển về danh sách
-      if (debouncedText.trim()) {
-        setSelectedPost(null);
-        setActiveView('feed');
-      }
+  const handleSearch = () => {
+    const keyword = inputText.trim();
+    setSearch(keyword);
+    // Nếu đang ở chi tiết bài viết mà tìm kiếm, tự động chuyển về danh sách
+    if (keyword) {
+      setSelectedPost(null);
+      setActiveView('feed');
     }
-  }, [debouncedText, search, setSearch, setSelectedPost, setActiveView]);
+  };
 
   return (
     <header className="hidden lg:flex items-center gap-3 mb-6">
@@ -37,13 +34,22 @@ export function Topbar() {
         <input
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              handleSearch();
+            }
+          }}
           placeholder="Tìm kiếm..."
           className="flex-1 bg-transparent outline-none text-sm text-fg placeholder:text-muted-foreground"
         />
         {inputText && (
           <button
             type="button"
-            onClick={() => setInputText('')}
+            onClick={() => {
+              setInputText('');
+              setSearch('');
+            }}
             className="size-5 grid place-items-center rounded-full hover:bg-surface2 text-muted-foreground hover:text-fg"
           >
             <X className="size-3.5" />
@@ -70,21 +76,19 @@ export function MobileHeader({ onOpenLeft, onOpenRight }: MobileHeaderProps) {
   const setActiveView = useBlogStore((state) => state.setActiveView);
 
   const [inputText, setInputText] = useState(search);
-  const debouncedText = useDebounce(inputText, 400);
 
   useEffect(() => {
     setInputText(search);
   }, [search]);
 
-  useEffect(() => {
-    if (debouncedText !== search) {
-      setSearch(debouncedText);
-      if (debouncedText.trim()) {
-        setSelectedPost(null);
-        setActiveView('feed');
-      }
+  const handleSearch = () => {
+    const keyword = inputText.trim();
+    setSearch(keyword);
+    if (keyword) {
+      setSelectedPost(null);
+      setActiveView('feed');
     }
-  }, [debouncedText, search, setSearch, setSelectedPost, setActiveView]);
+  };
 
   const handleGoHome = () => {
     resetFilters();
@@ -103,6 +107,12 @@ export function MobileHeader({ onOpenLeft, onOpenRight }: MobileHeaderProps) {
               autoFocus
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  handleSearch();
+                }
+              }}
               placeholder="Tìm kiếm..."
               className="flex-1 bg-transparent outline-none text-sm text-fg placeholder:text-muted-foreground"
             />
@@ -112,6 +122,7 @@ export function MobileHeader({ onOpenLeft, onOpenRight }: MobileHeaderProps) {
             onClick={() => {
               setSearchOpen(false);
               setInputText('');
+              setSearch('');
             }}
             className="size-9 grid place-items-center rounded-md hover:bg-surface2"
           >
