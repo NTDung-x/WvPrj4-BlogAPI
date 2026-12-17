@@ -1,4 +1,4 @@
-import { ArrowLeft, Heart, Loader2, MessageCircle } from 'lucide-react';
+import { Heart, Loader2, MessageCircle } from 'lucide-react';
 import { formatDate } from '@/lib/format';
 import { useBlogStore } from '@/stores/blogStore';
 import { usePostDetail } from '@/hooks/usePosts';
